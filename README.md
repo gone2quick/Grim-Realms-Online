@@ -4,7 +4,7 @@
 
 * you need Windows, and your own copy of Grim Realms.
 * Keep all the files from this package together in one folder. If they came in a .zip, extract it first.
-* Get an **invite code** from the "@gogo_pogo.".
+* Get an **invite code** from the "@gogo_pogo." on discord.
 * Copy your `Worlds` folder somewhere safe. Online play replaces your local copy of the shared world.
 
 ## Install
