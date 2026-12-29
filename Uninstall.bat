@@ -34,9 +34,32 @@ function Find-Game {
     }
 }
 
+function Close-Game($data) {
+    $folder = Split-Path -Path $data -Parent
+    $names = @(Get-ChildItem -LiteralPath $folder -Filter *.exe | Where-Object { $_.Name -notmatch 'crash|unins|setup' } | ForEach-Object { $_.BaseName })
+    if (-not $names) { return }
+    $running = { Get-Process -Name $names -ErrorAction SilentlyContinue | Where-Object { -not $_.Path -or $_.Path.StartsWith("$folder\", [StringComparison]::OrdinalIgnoreCase) } }
+    $game = @(& $running)
+    if (-not $game) { return }
+
+    # Ask the game to close the normal way first, so it can save and upload.
+    Write-Host 'Closing the game...'
+    foreach ($p in $game) { try { [void]$p.CloseMainWindow() } catch { } }
+    for ($i = 0; $i -lt 60 -and @(& $running); $i++) { Start-Sleep -Milliseconds 500 }
+
+    if (@(& $running)) {
+        Write-Host 'The game is still open. Forcing it to close loses unsaved progress.' -ForegroundColor Yellow
+        if ((Read-Host 'Force it to close? (y/N)') -ne 'y') { throw 'Cancelled. Your game files were not changed.' }
+        & $running | Stop-Process -Force -ErrorAction SilentlyContinue
+        for ($i = 0; $i -lt 20 -and @(& $running); $i++) { Start-Sleep -Milliseconds 500 }
+        if (@(& $running)) { throw 'Could not close the game. Close it yourself, then run this again.' }
+    }
+    Start-Sleep -Seconds 1
+}
+
 try {
     Write-Host '=== GRIM REALMS MOD UNINSTALLER ===' -ForegroundColor Green
-    Write-Host 'Close the game before you continue.'
+    Write-Host 'If the game is open, it will be closed. Save your progress first.'
     $data = Find-Game
     $backup = "$data.original"
     $mark = "$data.patched.txt"
@@ -50,6 +73,8 @@ try {
     Write-Host '  2. Restore the original game and delete the installer'
     $choice = Read-Host 'Type 1 or 2 (anything else cancels)'
     if ($choice -ne '1' -and $choice -ne '2') { throw 'Cancelled. Nothing was changed.' }
+
+    Close-Game $data
 
     # Replacing in one move means data.win is never missing if something goes wrong.
     Move-Item -LiteralPath $backup -Destination $data -Force
