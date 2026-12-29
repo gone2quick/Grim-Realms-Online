@@ -9,7 +9,7 @@
 
 ## Install
 
-1. Close the game.
+1. Save your game. The installer closes it for you if it's open.
 2. Double-click `Install.bat`.
 3. If it asks, pick a patch and answer `Y`. Only use patches from people you trust.
 4. If it can't find the game, drag the Grim Realms folder into the window and press Enter.
@@ -37,7 +37,7 @@ The host's own PC doesn't use `Play\_Online.bat`. The host starts the server and
 
 ## Uninstall
 
-1. Close the game.
+1. Save your game. The uninstaller closes it for you if it's open.
 2. Double-click `Uninstall.bat`.
 3. Type `1` to restore your original game and keep the installer, or `2` to restore it and remove the installer.
 
