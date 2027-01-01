@@ -32,7 +32,7 @@ function Find-Game {
     }
 }
 
-$addr = 'nostreams.tail1be5a7.ts.net'
+$addr = 'server.tail1be5a7.ts.net'
 $port = 8443
 $listener = [System.Net.Sockets.TcpListener]::new([System.Net.IPAddress]::Loopback, 6510)
 $listener.Start()
