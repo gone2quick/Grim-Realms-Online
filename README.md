@@ -20,13 +20,9 @@ Your original game file is saved as `data.win.original`.
 ## Play
 
 1. Make sure the host's server is running.
-2. Double-click `Play\_Online.bat`. The game starts by itself.
-3. **Keep that window open** while you play.
-4. In the game, choose **Online** and leave the server address as `127.0.0.1`.
-5. First time: sign up with the invite code. After that, log in.
-6. Wait for the download to finish, then load the shared world.
-
-The host's own PC doesn't use `Play\_Online.bat`. The host starts the server and logs in with `127.0.0.1`.
+2. In the game, choose **Online** and leave the server address as the default.
+3. First time: sign up with the invite code. After that, log in.
+4. Wait for the download to finish, then load the shared world.
 
 ## While playing
 
@@ -55,9 +51,7 @@ Your `.csx` patches are left alone either way.
 |-|-|
 |"The patch did not apply" or "already installed"|In Steam, use **Verify integrity of game files**, then install again.|
 |"No backup found" when uninstalling|Use **Verify integrity of game files** in Steam.|
-|Can't log in|Check that the host's server is running and `Play\_Online.bat` is open.|
-|`Play\_Online.bat` says the port is in use|Close any other copy of its window.|
-|The game doesn't start|Start it yourself and leave the window open.|
+|Can't log in|Check that the host's server is running.|
 |The mod is gone after a game update|Run `Install.bat` again. If the patch fails, the mod needs updating.|
 
 
